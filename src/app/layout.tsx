@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import RetroNav from "@/components/RetroNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,16 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full bg-[#e6e6db] text-black font-mono">
+        <div className="min-h-screen flex flex-col">
+          <RetroNav />
+          <main className="flex-1 p-4 sm:p-6">
+            <div className="mx-auto max-w-6xl border border-black bg-white min-h-full">
+              {children}
+            </div>
+          </main>
+        </div>
+      </body>
     </html>
   );
 }
